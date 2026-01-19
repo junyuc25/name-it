@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="儿童识字小报生成器 - 自动生成适合5-9岁儿童的识字学习小报">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <h1>儿童识字小报生成器</h1>
+        <p class="subtitle">Children's Literacy Poster Generator</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Input Section -->
+        <section id="input-section" class="card">
+            <h2>创作参数</h2>
+
+            <!-- API Key -->
+            <div class="form-group">
+                <label for="api-key">
+                    API Key <span class="required">*</span>
+                </label>
+                <input
+                    type="password"
+                    id="api-key"
+                    class="form-control"
+                    placeholder="输入您的 API Key"
+                    autocomplete="off"
+                >
+                <small class="form-text">
+                    从 <a href="https://kie.ai/api-key" target="_blank" rel="noopener">这里</a> 获取 API Key
+                </small>
+            </div>
+
+            <!-- Theme -->
+            <div class="form-group">
+                <label for="theme">
+                    主题/场景 <span class="required">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="theme"
+                    class="form-control"
+                    placeholder="例如：超市、医院、公园"
+                    maxlength="20"
+                >
+                <small class="form-text">
+                    支持主题：超市、医院、公园
+                </small>
+            </div>
+
+            <!-- Title -->
+            <div class="form-group">
+                <label for="title">
+                    小报标题 <span class="required">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="title"
+                    class="form-control"
+                    placeholder="例如：《走进超市》"
+                    maxlength="30"
+                >
+            </div>
+
+            <!-- Advanced Settings -->
+            <details class="advanced-settings">
+                <summary>高级设置（可选）</summary>
+
+                <div class="form-group">
+                    <label for="aspect-ratio">纵横比</label>
+                    <select id="aspect-ratio" class="form-control">
+                        <option value="2:3" selected>2:3（推荐 A4 竖版）</option>
+                        <option value="3:4">3:4</option>
+                        <option value="9:16">9:16</option>
+                        <option value="1:1">1:1</option>
+                        <option value="4:3">4:3</option>
+                        <option value="16:9">16:9</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="resolution">分辨率</label>
+                    <select id="resolution" class="form-control">
+                        <option value="4K" selected>4K（高质量）</option>
+                        <option value="2K">2K</option>
+                        <option value="1K">1K</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="output-format">输出格式</label>
+                    <select id="output-format" class="form-control">
+                        <option value="png" selected>PNG</option>
+                        <option value="jpg">JPG</option>
+                    </select>
+                </div>
+            </details>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button id="generate-btn" class="btn btn-primary">生成小报</button>
+                <button id="preview-prompt-btn" class="btn btn-secondary">预览提示词</button>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress-section" class="card hidden">
+            <h2>生成进度</h2>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <p id="progress-text" class="progress-text">正在提交任务...</p>
+            </div>
+        </section>
+
+        <!-- Result Section -->
+        <section id="result-section" class="card hidden">
+            <h2>生成结果</h2>
+            <div id="result-container">
+                <!-- 生成的图片将在这里显示 -->
+            </div>
+            <div class="button-group">
+                <button id="download-btn" class="btn btn-primary">下载图片</button>
+                <button id="reset-btn" class="btn btn-secondary">重新生成</button>
+            </div>
+        </section>
+
+        <!-- Error Section -->
+        <section id="error-section" class="card error hidden">
+            <h2>错误提示</h2>
+            <p id="error-message" class="error-message"></p>
+            <div class="button-group">
+                <button id="retry-btn" class="btn btn-secondary">重试</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Prompt Preview Modal -->
+    <div id="prompt-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>生成的提示词预览</h2>
+            <pre id="prompt-preview" class="prompt-preview"></pre>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 儿童识字小报生成器 | Powered by Nano Banana Pro</p>
+    </footer>
+
+    <!-- Load JavaScript Module -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
